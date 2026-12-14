@@ -55,6 +55,10 @@ def gate_problems(line: str) -> list[str]:
         problems.append("line must not contain control characters")
     if any(unicodedata.category(ch) == "Cf" for ch in line):
         problems.append("line must not contain invisible format characters")
+    lowered = line.lower()
+    for element in ("force-push", "main", "friday"):
+        if element not in lowered:
+            problems.append("line must mention %r" % element)
     return problems
 
 
